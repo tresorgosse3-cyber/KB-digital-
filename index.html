@@ -339,14 +339,14 @@ body.admin .adminbar{display:flex}
 
 <section class="strip"><div class="wrap"><b>Un projet en tête ?</b><span>Devis gratuit, réponse rapide.</span><a class="btn red" href="#contact">Me contacter</a></div></section>
 
-<footer><div class="wrap"><div><b style="color:#fff">KAMEL <span style="color:var(--red)">BLINION</span></b> · Sites internet · Motion design · Affiches publicitaires · Formation IA<br>Abidjan, Côte d'Ivoire — au service de toutes les entreprises</div></div></footer>
+<footer><div class="wrap"><div><b style="color:#fff">KAMEL <span style="color:var(--red)">BLINION</span></b> · Sites internet · Motion design · Affiches publicitaires · Formation IA<br>Abidjan, Côte d'Ivoire — au service de toutes les entreprises</div><button id="openAdmin">Espace admin</button></div></footer>
 
 <a class="wa" href="https://wa.me/2250596369847" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
 
 <div class="adminbar"><span>Mode administrateur</span><button class="btn red" id="logout" style="min-height:40px;padding:0 16px">Quitter</button></div>
 
 <div class="modal" id="mLogin"><div class="box"><button class="x" data-close>×</button><h3>Espace administrateur</h3>
-  <form id="loginForm"><label for="code">Code d'accès</label><input id="code" type="password" autocomplete="current-password" required><div class="msg" id="loginMsg"></div><button class="btn red" style="margin-top:10px">Entrer</button></form></div></div>
+  <form id="loginForm"><label for="code">Code d'accès</label><input id="code" type="password" autocomplete="current-password" required><div id="tokWrap" hidden><label for="tok">Clé GitHub (à coller une seule fois sur cet appareil)</label><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div><div class="msg" id="loginMsg"></div><button class="btn red" style="margin-top:10px">Entrer</button></form></div></div>
 
 <div class="modal" id="mEdit"><div class="box"><button class="x" data-close>×</button><h3 id="eTitle">Ajouter</h3>
   <form id="editForm">
@@ -362,9 +362,11 @@ body.admin .adminbar{display:flex}
 
 <div class="modal" id="lb"><div class="box"><button class="x" data-close style="z-index:2">×</button><div class="lbm" id="lbm"></div><div class="lbt"><span class="k" id="lbc"></span><h3 id="lbh"></h3><p id="lbp"></p><div id="lbl" style="margin-top:16px"></div></div></div></div>
 
+<script>window.KB_GH={repo:"tresorgosse3-cyber/KB-digital-"}</script>
 <script>
 {
-const STATIC={"realisations": [{"id": "r2", "titre": "Vidéo publicitaire pour une marque", "cat": "Motion design", "client": "Yadec consulting", "desc": "Vidéo publicitaire", "lien": "", "mediaId": "media/yadec.mp4", "mediaType": "video/mp4", "createdAt": 1795725762269}, {"id": "r1", "titre": "Vidéo publicitaire pour une école", "cat": "Motion design", "client": "INEC Daloa", "desc": "Vidéo publicitaire", "lien": "", "mediaId": "media/inec-daloa.mp4", "mediaType": "video/mp4", "createdAt": 1795725667577}], "formations": [], "ebooks": []};
+const STATIC={"realisations": [{"id": "r2", "titre": "Vidéo publicitaire pour une marque", "cat": "Motion design", "client": "Yadec consulting", "desc": "Vidéo publicitaire", "lien": "", "mediaId": "", "mediaType": "", "createdAt": 1795725762269}, {"id": "r1", "titre": "Vidéo publicitaire pour une école", "cat": "Motion design", "client": "INEC Daloa", "desc": "Vidéo publicitaire", "lien": "", "mediaId": "", "mediaType": "", "createdAt": 1795725667577}], "formations": [], "ebooks": []};
+const GH=window.KB_GH||null;
 const HASH="732bf2dfd9ab8cdd9f641336ffced52746d705308f491d37b97088a1c2a907bf";
 const CATS=["Site vitrine","Site e-commerce","Motion design","Affiche","Autre"];
 const $=s=>document.querySelector(s);
@@ -452,11 +454,31 @@ addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".m
 async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch{return ""}}
 function setAdmin(on){document.body.classList.toggle("admin",on);try{on?sessionStorage.setItem("kbAdm","1"):sessionStorage.removeItem("kbAdm")}catch{}}
 try{if(sessionStorage.getItem("kbAdm")==="1")setAdmin(true)}catch{}
-if(0)$("#openAdmin").onclick=()=>{$("#loginMsg").textContent="";$("#code").value="";openM("mLogin");setTimeout(()=>$("#code").focus(),50)};
-$("#loginForm").onsubmit=async e=>{e.preventDefault();const m=$("#loginMsg");
-  if(await sha($("#code").value.trim())===HASH){setAdmin(true);closeM($("#mLogin"));}
-  else{m.textContent="Code incorrect.";m.className="msg err"}};
+$("#openAdmin").onclick=()=>{$("#loginMsg").textContent="";$("#code").value="";openM("mLogin");setTimeout(()=>$("#code").focus(),50)};
+const tokGet=()=>{try{return localStorage.getItem("kbTok")||""}catch{return ""}};
+const tokSet=v=>{try{v?localStorage.setItem("kbTok",v):localStorage.removeItem("kbTok")}catch{}};
+async function gh(path,opt={},tok=tokGet()){
+  const r=await fetch("https://api.github.com/repos/"+GH.repo+path,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.headers||{})}});
+  if(!r.ok){const e=new Error("gh");e.status=r.status;throw e}return r.status===204?{}:r.json()}
+const b64ToText=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const textToB64=t=>{const u=new TextEncoder().encode(t);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const fileToB64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(f)});
+async function readData(){try{const j=await gh("/contents/data.json?ref=main");return {sha:j.sha,data:JSON.parse(b64ToText(j.content))}}catch(e){if(e.status===404)return {sha:null,data:{realisations:[],formations:[],ebooks:[]}};throw e}}
+async function writeData(data,sha,msg){await gh("/contents/data.json",{method:"PUT",body:JSON.stringify({message:msg,content:textToB64(JSON.stringify(data,null,1)),branch:"main",...(sha?{sha}:{})})})}
+function applyData(d){R=(d.realisations||[]).slice();F=(d.formations||[]).slice();B=(d.ebooks||[]).slice();if(filt!=="Tous"&&!R.some(r=>r.cat===filt))filt="Tous";renderR();renderF();renderB()}
+$("#loginForm").onsubmit=async e=>{e.preventDefault();const m=$("#loginMsg");m.className="msg";
+  if(await sha($("#code").value.trim())!==HASH){m.textContent="Code incorrect.";m.className="msg err";return}
+  if(GH){
+    const t=$("#tok").value.trim()||tokGet();
+    if(!t){$("#tokWrap").hidden=false;m.textContent="Première connexion sur cet appareil : colle ta clé GitHub.";setTimeout(()=>$("#tok").focus(),50);return}
+    m.textContent="Vérification de la clé…";
+    try{const r=await gh("",{},t);if(!r.permissions||!r.permissions.push)throw new Error("perm");tokSet(t)}
+    catch(err){tokSet("");$("#tokWrap").hidden=false;m.textContent="Clé GitHub refusée. Vérifie qu'elle a l'accès « Contents : Read and write » sur ce dépôt.";m.className="msg err";return}
+    m.textContent="";
+  }
+  setAdmin(true);closeM($("#mLogin"))};
 $("#logout").onclick=()=>setAdmin(false);
+if(GH)$("#tokWrap").hidden=!!tokGet();
 $("#fCat").innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join("");
 document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>startEdit(b.dataset.add,null));
 function startEdit(k,it){
@@ -475,30 +497,45 @@ function startEdit(k,it){
 const col=k=>({r:"realisations",f:"formations",e:"ebooks"})[k];
 $("#editForm").onsubmit=async e=>{
   e.preventDefault();const m=$("#editMsg"),btn=$("#saveBtn");
-  if(!db){m.textContent="Enregistrement impossible ici : ouvrez le site connecté à votre compte Claude (propriétaire).";m.className="msg err";return}
+  if(!db&&!GH){m.textContent="Enregistrement impossible ici : ouvrez le site connecté à votre compte Claude (propriétaire).";m.className="msg err";return}
   let lien=$("#fLien").value.trim();if(lien){lien=lien.replace(/^http:\/\//i,"https://");if(!/^https:\/\//i.test(lien))lien="https://"+lien.replace(/^\/+/,"");if(/\s/.test(lien)||!/\./.test(lien))lien=""}
   btn.disabled=true;m.className="msg";m.textContent="Enregistrement…";
   try{
     const d={titre:$("#fTitre").value.trim(),desc:$("#fDesc").value.trim(),lien,updatedAt:Date.now(),createdAt:editing?.createdAt||Date.now(),mediaId:editing?.mediaId||"",mediaType:editing?.mediaType||""};
     if(kind==="r"){d.cat=$("#fCat").value;d.client=$("#fClient").value.trim()}else{if(kind==="f"){d.niveau=$("#fNiv").value.trim();d.duree=$("#fDur").value.trim()}d.prix=$("#fPrix").value.trim()}
     const file=$("#fFile").files[0];
+    if(GH){
+      if(file){if(file.size>40*1024*1024)throw new Error("size40");m.textContent="Envoi du fichier… (peut prendre 1 à 2 minutes)";
+        const name="media/"+Date.now()+"-"+(file.name.toLowerCase().normalize("NFD").replace(/[^\w.-]+/g,"-").replace(/-+/g,"-").slice(-60)||"fichier");
+        await gh("/contents/"+name,{method:"PUT",body:JSON.stringify({message:"Ajout du fichier "+name,content:await fileToB64(file),branch:"main"})});
+        d.mediaId=name;d.mediaType=file.type||""}
+      m.textContent="Publication…";
+      const {sha:fsha,data}=await readData(),key=col(kind),list=(data[key]||[]).slice();
+      d.id=editing?.id||("x"+Date.now().toString(36));
+      const i=list.findIndex(x=>x.id===d.id);if(i>=0)list[i]=d;else list.unshift(d);data[key]=list;
+      await writeData(data,fsha,(editing?"Modification : ":"Ajout : ")+d.titre);
+      applyData(data);m.className="msg";m.textContent="";closeM($("#mEdit"));toast("Publié ! Visible par tous d'ici 1 à 2 minutes.");return}
     if(file){if(!assets)throw new Error("upload");if(file.size>20*1024*1024)throw new Error("size");m.textContent="Envoi du fichier…";const a=await assets.upload(file);d.mediaId=a.id;d.mediaType=a.contentType||file.type}
     const ref=editing?db.collection(col(kind)).doc(editing.id):db.collection(col(kind)).doc();
     await ref.set(d);closeM($("#mEdit"));
-  }catch(err){m.className="msg err";m.textContent=err?.message==="size"?"Fichier trop lourd (20 Mo maximum).":err?.message==="upload"?"L'envoi de fichiers n'est pas disponible dans cette vue.":err?.code==="invalid_argument"?"Seul le propriétaire du site peut enregistrer des modifications.":"Échec de l'enregistrement, réessayez."}
+  }catch(err){m.className="msg err";m.textContent=err?.message==="size"?"Fichier trop lourd (20 Mo maximum).":err?.message==="size40"?"Fichier trop lourd (40 Mo maximum). Compresse la vidéo puis réessaie.":err?.status===401||err?.status===403?"Clé GitHub refusée ou expirée. Quitte le mode admin et reconnecte-toi avec une nouvelle clé.":err?.status===409||err?.status===422?"Conflit de publication, réessaie dans quelques secondes.":err?.status?"Erreur GitHub ("+err.status+"), réessaie.":err?.message==="upload"?"L'envoi de fichiers n'est pas disponible dans cette vue.":err?.code==="invalid_argument"?"Seul le propriétaire du site peut enregistrer des modifications.":"Échec de l'enregistrement, réessayez."}
   finally{btn.disabled=false}
 };
 const pending=new Set();
 async function del(k,it){
-  if(!db||pending.has(it.id))return;
+  if((!db&&!GH)||pending.has(it.id))return;
   const b=document.querySelector(`[data-id="${CSS.escape(it.id)}"] [data-del]`);
   if(b&&b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Confirmer ?";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="Supprimer"}},3000);return}
-  pending.add(it.id);try{await db.collection(col(k)).doc(it.id).delete()}catch{}pending.delete(it.id);
+  pending.add(it.id);
+  if(GH){try{const {sha:fsha,data}=await readData(),key=col(k);data[key]=(data[key]||[]).filter(x=>x.id!==it.id);await writeData(data,fsha,"Suppression : "+(it.titre||""));applyData(data);toast("Supprimé. Mise à jour publique d'ici 1 à 2 minutes.")}catch(e){toast("Échec de la suppression"+(e.status?" ("+e.status+")":"")+", réessaie.")}pending.delete(it.id);return}
+  try{await db.collection(col(k)).doc(it.id).delete()}catch{}pending.delete(it.id);
 }
 
+function toast(t){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.style.cssText="position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:200;background:#0b0b0c;color:#fff;padding:14px 20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-weight:600;max-width:90vw;text-align:center";document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,4500)}
 /* data */
 const map=s=>s.docs.map(d=>({id:d.id,...d.data()}));
 (async()=>{
+  if(GH){try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(r.ok)applyData(await r.json())}catch{}return}
   try{assets=await claude.use("assets")}catch{}
   try{db=await claude.use("db")}catch{}
   if(!db){if(!R.length)$("#rnote").textContent="";return}
