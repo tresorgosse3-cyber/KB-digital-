@@ -1,38 +1,69 @@
 {
  "realisations": [
   {
-   "titre": "Motion design",
-   "desc": "Vidéo publicitaire pour une marque",
    "lien": "",
-   "updatedAt": 1796308411668,
-   "createdAt": 1796308411668,
-   "mediaId": "media/1796308411692-118636.mp4",
    "mediaType": "video/mp4",
    "cat": "Motion design",
-   "client": "",
-   "id": "xmx7nnmo2"
+   "mediaId": "media/1796308411692-118636.mp4",
+   "poster": "media/mo-118636.jpg",
+   "updatedAt": 1796308985915,
+   "id": "xmx7nnmo2",
+   "titre": "Spot publicitaire « Machine de revenus »",
+   "client": "Yadec Consulting",
+   "desc": "Vidéo motion design présentant le Yadec Growth System : expertises, méthode et technologies de l'entreprise.",
+   "createdAt": 1796308985914
   },
   {
-   "id": "r2",
-   "titre": "Vidéo publicitaire pour une marque",
-   "cat": "Motion design",
-   "client": "Yadec consulting",
-   "desc": "Vidéo publicitaire",
    "lien": "",
-   "mediaId": "",
-   "mediaType": "",
-   "createdAt": 1795725762269
-  },
-  {
+   "mediaType": "video/mp4",
+   "cat": "Motion design",
+   "mediaId": "media/mo-118596.mp4",
+   "poster": "media/mo-118596.jpg",
+   "updatedAt": 1796308985915,
    "id": "r1",
-   "titre": "Vidéo publicitaire pour une école",
-   "cat": "Motion design",
+   "titre": "Campagne étudiants « Hé les étudiants ! »",
    "client": "INEC Daloa",
-   "desc": "Vidéo publicitaire",
+   "desc": "Vidéo publicitaire pour l'Institut National d'Intelligence Numérique et Commerciale de Daloa.",
+   "createdAt": 1796308985913
+  },
+  {
    "lien": "",
-   "mediaId": "",
-   "mediaType": "",
-   "createdAt": 1795725667577
+   "mediaType": "video/mp4",
+   "cat": "Motion design",
+   "mediaId": "media/mo-117699.mp4",
+   "poster": "media/mo-117699.jpg",
+   "updatedAt": 1796308985915,
+   "id": "cycy",
+   "titre": "Pub boutique de perruques premium",
+   "client": "Cycy Boutique",
+   "desc": "Vidéo de présentation des perruques Cycy Boutique à Abidjan : collections, prix, avantages et Club VIP.",
+   "createdAt": 1796308985912
+  },
+  {
+   "lien": "",
+   "mediaType": "video/mp4",
+   "cat": "Motion design",
+   "mediaId": "media/mo-131211.mp4",
+   "poster": "media/mo-131211.jpg",
+   "updatedAt": 1796308985915,
+   "id": "priere",
+   "titre": "Annonce d'événement — grand programme de prière",
+   "client": "Daloa – Guédégué",
+   "desc": "Vidéo d'annonce pour le grand programme de prière du 23 décembre à Daloa – Guédégué.",
+   "createdAt": 1796308985911
+  },
+  {
+   "lien": "",
+   "mediaType": "video/mp4",
+   "cat": "Motion design",
+   "mediaId": "media/mo-119085.mp4",
+   "poster": "media/mo-119085.jpg",
+   "updatedAt": 1796308985915,
+   "id": "pubmd",
+   "titre": "Pub Motion Design — présentation de mon service",
+   "client": "Pub Motion Design",
+   "desc": "Ma propre vidéo de présentation : je transforme votre produit en une pub professionnelle.",
+   "createdAt": 1796308985910
   }
  ],
  "formations": [],

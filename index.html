@@ -108,11 +108,19 @@ body .page:not([data-page=accueil])>section:first-child{padding-top:170px}.hero 
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #3a3a40;background:transparent;color:inherit;font:500 14px Poppins,sans-serif;cursor:pointer}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+#rgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+@media(max-width:600px){#rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#rgrid .info{padding:12px 12px 14px}#rgrid h3{font-size:14.5px;line-height:1.25}#rgrid .work p{display:none}#rgrid .cat{font-size:11px;padding:2px 9px;margin-bottom:6px}#rgrid .playic{width:48px;height:48px;margin:-24px 0 0 -24px}#rgrid .adm button{min-height:32px;padding:0 9px;font-size:12px}}
 .work{position:relative;border-radius:18px;overflow:hidden;background:#17171a;cursor:pointer;box-shadow:inset 0 0 0 1px #27272b;transition:transform .35s}
 .work:hover{transform:translateY(-6px)}
-.work .media{aspect-ratio:4/3;background:linear-gradient(135deg,#26262b,#141416);display:grid;place-items:center;overflow:hidden}
-.work .media img,.work .media video{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.work:hover .media img,.work:hover .media video{transform:scale(1.06)}
+.work .media{position:relative;aspect-ratio:4/5;background:#000;display:grid;place-items:center;overflow:hidden}
+.work .media.v{aspect-ratio:9/16}
+.work .media .bg{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(22px) brightness(.5);pointer-events:none}
+.work .media .fg{position:relative;width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s}
+.work:hover .media .fg{transform:scale(1.03)}
+.playic{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(227,0,43,.92);box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;place-items:center;pointer-events:none;transition:opacity .3s,transform .3s}
+.playic::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.work.playing .playic{opacity:0;transform:scale(.7)}
+.work .dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
 .work .media .ph{font-size:46px;font-weight:800;color:var(--red)}
 .work .info{padding:18px 20px 22px}
 .work .cat{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:3px 12px;margin-bottom:10px}
@@ -365,7 +373,7 @@ body.admin .adminbar{display:flex}
 <script>window.KB_GH={repo:"tresorgosse3-cyber/KB-digital-"}</script>
 <script>
 {
-const STATIC={"realisations": [{"id": "r2", "titre": "Vidéo publicitaire pour une marque", "cat": "Motion design", "client": "Yadec consulting", "desc": "Vidéo publicitaire", "lien": "", "mediaId": "", "mediaType": "", "createdAt": 1795725762269}, {"id": "r1", "titre": "Vidéo publicitaire pour une école", "cat": "Motion design", "client": "INEC Daloa", "desc": "Vidéo publicitaire", "lien": "", "mediaId": "", "mediaType": "", "createdAt": 1795725667577}], "formations": [], "ebooks": []};
+const STATIC={"realisations": [{"lien": "", "mediaType": "video/mp4", "cat": "Motion design", "mediaId": "media/1796308411692-118636.mp4", "poster": "media/mo-118636.jpg", "updatedAt": 1796308985915, "id": "xmx7nnmo2", "titre": "Spot publicitaire « Machine de revenus »", "client": "Yadec Consulting", "desc": "Vidéo motion design présentant le Yadec Growth System : expertises, méthode et technologies de l'entreprise.", "createdAt": 1796308985914}, {"lien": "", "mediaType": "video/mp4", "cat": "Motion design", "mediaId": "media/mo-118596.mp4", "poster": "media/mo-118596.jpg", "updatedAt": 1796308985915, "id": "r1", "titre": "Campagne étudiants « Hé les étudiants ! »", "client": "INEC Daloa", "desc": "Vidéo publicitaire pour l'Institut National d'Intelligence Numérique et Commerciale de Daloa.", "createdAt": 1796308985913}, {"lien": "", "mediaType": "video/mp4", "cat": "Motion design", "mediaId": "media/mo-117699.mp4", "poster": "media/mo-117699.jpg", "updatedAt": 1796308985915, "id": "cycy", "titre": "Pub boutique de perruques premium", "client": "Cycy Boutique", "desc": "Vidéo de présentation des perruques Cycy Boutique à Abidjan : collections, prix, avantages et Club VIP.", "createdAt": 1796308985912}, {"lien": "", "mediaType": "video/mp4", "cat": "Motion design", "mediaId": "media/mo-131211.mp4", "poster": "media/mo-131211.jpg", "updatedAt": 1796308985915, "id": "priere", "titre": "Annonce d'événement — grand programme de prière", "client": "Daloa – Guédégué", "desc": "Vidéo d'annonce pour le grand programme de prière du 23 décembre à Daloa – Guédégué.", "createdAt": 1796308985911}, {"lien": "", "mediaType": "video/mp4", "cat": "Motion design", "mediaId": "media/mo-119085.mp4", "poster": "media/mo-119085.jpg", "updatedAt": 1796308985915, "id": "pubmd", "titre": "Pub Motion Design — présentation de mon service", "client": "Pub Motion Design", "desc": "Ma propre vidéo de présentation : je transforme votre produit en une pub professionnelle.", "createdAt": 1796308985910}], "formations": [], "ebooks": [{"titre": "12 business IA à lancer en Afrique", "desc": "Ce guide te présente 12 modèles d'activité que tu peux lancer avec un téléphone, une connexion internet et des outils accessibles.", "lien": "", "updatedAt": 1795736730691, "createdAt": 1795736730691, "mediaId": "media/1795736730709-124571.png", "mediaType": "image/png", "prix": "2477", "id": "xmwy7acmh"}]};
 const GH=window.KB_GH||null;
 const HASH="732bf2dfd9ab8cdd9f641336ffced52746d705308f491d37b97088a1c2a907bf";
 const CATS=["Site vitrine","Site e-commerce","Motion design","Affiche","Autre"];
@@ -395,12 +403,17 @@ const watchRv=()=>document.querySelectorAll(".rv:not(.in)").forEach(el=>rvObs.ob
 addEventListener("hashchange",route);route();
 
 /* render */
-function media(it,cls){const u=blob(it.mediaId);if(!u)return `<span class="ph">${esc((it.titre||"K")[0])}</span>`;return /^video/.test(it.mediaType||"")?`<video src="${u}" muted loop playsinline autoplay></video>`:`<img src="${u}" alt="${esc(it.titre)}" loading="lazy">`}
+function media(it){const u=blob(it.mediaId),p=blob(it.poster||"");if(!u)return `<span class="ph">${esc((it.titre||"K")[0])}</span>`;
+  if(/^video/.test(it.mediaType||""))return `${p?`<img class="bg" src="${p}" alt="" loading="lazy">`:""}<video class="fg" src="${u}${p?"":"#t=0.5"}"${p?` poster="${p}"`:""} muted loop playsinline preload="${p?"none":"metadata"}"></video><span class="playic"></span>`;
+  return `<img class="bg" src="${u}" alt="" loading="lazy"><img class="fg" src="${u}" alt="${esc(it.titre)}" loading="lazy">`}
+const vidObs=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target,card=v.closest(".work");if(e.isIntersecting&&e.intersectionRatio>=.6){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});card&&card.classList.add("playing")}else{v.pause();card&&card.classList.remove("playing")}}),{threshold:[0,.6]}):null;
+const watchVids=()=>{if(vidObs)document.querySelectorAll("#rgrid video").forEach(v=>vidObs.observe(v))};
 function renderR(){
   const cats=["Tous",...CATS.filter(c=>R.some(r=>r.cat===c))];
   $("#rchips").innerHTML=R.length?cats.map(c=>`<button class="chip${c===filt?" on":""}" data-f="${esc(c)}">${esc(c)}</button>`).join(""):"";
   const list=R.filter(r=>filt==="Tous"||r.cat===filt);
-  $("#rgrid").innerHTML=list.length?list.map(r=>`<article class="work rv" data-id="${esc(r.id)}" tabindex="0"><div class="adm"><button data-ed="r">Modifier</button><button class="del" data-del="r">Supprimer</button></div><div class="media">${media(r)}</div><div class="info"><span class="cat">${esc(r.cat||"Projet")}</span><h3>${esc(r.titre)}</h3>${r.client?`<div style="font-size:13px;color:#ff2d52;font-weight:600">${esc(r.client)}</div>`:""}<p>${esc(r.desc)}</p></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1"><b style="color:#fff;font-size:18px">Les premières réalisations arrivent très bientôt.</b><br>En attendant, demandez des exemples sur WhatsApp.</div>`;
+  $("#rgrid").innerHTML=list.length?list.map(r=>`<article class="work rv" data-id="${esc(r.id)}" tabindex="0"><div class="adm"><button data-ed="r">Modifier</button><button class="del" data-del="r">Supprimer</button></div><div class="media${/^video/.test(r.mediaType||"")&&r.ratio!=="h"?" v":""}">${media(r)}</div><div class="info"><span class="cat">${esc(r.cat||"Projet")}</span><h3>${esc(r.titre)}</h3>${r.client?`<div style="font-size:13px;color:#ff2d52;font-weight:600">${esc(r.client)}</div>`:""}<p>${esc(r.desc)}</p></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1"><b style="color:#fff;font-size:18px">Les premières réalisations arrivent très bientôt.</b><br>En attendant, demandez des exemples sur WhatsApp.</div>`;
+  watchVids();
   watchRv();
 }
 function renderF(){
@@ -425,7 +438,7 @@ $("#rchips").onclick=e=>{const b=e.target.closest("[data-f]");if(b){filt=b.datas
 /* lightbox */
 function openLb(r){
   const u=blob(r.mediaId);
-  $("#lbm").innerHTML=u?(/^video/.test(r.mediaType||"")?`<video src="${u}" controls autoplay playsinline></video>`:`<img src="${u}" alt="">`):"";
+  $("#lbm").innerHTML=u?(/^video/.test(r.mediaType||"")?`<video src="${u}"${blob(r.poster||"")?` poster="${blob(r.poster)}"`:""} controls autoplay playsinline></video>`:`<img src="${u}" alt="">`):"";
   $("#lbc").textContent=[r.cat,r.client].filter(Boolean).join(" · ");
   $("#lbh").textContent=r.titre||"";$("#lbp").textContent=r.desc||"";
   const l=safeUrl(r.lien);$("#lbl").innerHTML=l?`<a class="btn red" href="${esc(l)}" target="_blank" rel="noopener">Voir le projet en ligne</a>`:"";
@@ -501,21 +514,21 @@ $("#editForm").onsubmit=async e=>{
   let lien=$("#fLien").value.trim();if(lien){lien=lien.replace(/^http:\/\//i,"https://");if(!/^https:\/\//i.test(lien))lien="https://"+lien.replace(/^\/+/,"");if(/\s/.test(lien)||!/\./.test(lien))lien=""}
   btn.disabled=true;m.className="msg";m.textContent="Enregistrement…";
   try{
-    const d={titre:$("#fTitre").value.trim(),desc:$("#fDesc").value.trim(),lien,updatedAt:Date.now(),createdAt:editing?.createdAt||Date.now(),mediaId:editing?.mediaId||"",mediaType:editing?.mediaType||""};
+    const d={titre:$("#fTitre").value.trim(),desc:$("#fDesc").value.trim(),lien,updatedAt:Date.now(),createdAt:editing?.createdAt||Date.now(),mediaId:editing?.mediaId||"",mediaType:editing?.mediaType||"",poster:editing?.poster||""};
     if(kind==="r"){d.cat=$("#fCat").value;d.client=$("#fClient").value.trim()}else{if(kind==="f"){d.niveau=$("#fNiv").value.trim();d.duree=$("#fDur").value.trim()}d.prix=$("#fPrix").value.trim()}
     const file=$("#fFile").files[0];
     if(GH){
       if(file){if(file.size>40*1024*1024)throw new Error("size40");m.textContent="Envoi du fichier… (peut prendre 1 à 2 minutes)";
         const name="media/"+Date.now()+"-"+(file.name.toLowerCase().normalize("NFD").replace(/[^\w.-]+/g,"-").replace(/-+/g,"-").slice(-60)||"fichier");
         await gh("/contents/"+name,{method:"PUT",body:JSON.stringify({message:"Ajout du fichier "+name,content:await fileToB64(file),branch:"main"})});
-        d.mediaId=name;d.mediaType=file.type||""}
+        d.mediaId=name;d.mediaType=file.type||"";d.poster=""}
       m.textContent="Publication…";
       const {sha:fsha,data}=await readData(),key=col(kind),list=(data[key]||[]).slice();
       d.id=editing?.id||("x"+Date.now().toString(36));
       const i=list.findIndex(x=>x.id===d.id);if(i>=0)list[i]=d;else list.unshift(d);data[key]=list;
       await writeData(data,fsha,(editing?"Modification : ":"Ajout : ")+d.titre);
       applyData(data);m.className="msg";m.textContent="";closeM($("#mEdit"));toast("Publié ! Visible par tous d'ici 1 à 2 minutes.");return}
-    if(file){if(!assets)throw new Error("upload");if(file.size>20*1024*1024)throw new Error("size");m.textContent="Envoi du fichier…";const a=await assets.upload(file);d.mediaId=a.id;d.mediaType=a.contentType||file.type}
+    if(file){if(!assets)throw new Error("upload");if(file.size>20*1024*1024)throw new Error("size");m.textContent="Envoi du fichier…";const a=await assets.upload(file);d.mediaId=a.id;d.mediaType=a.contentType||file.type;d.poster=""}
     const ref=editing?db.collection(col(kind)).doc(editing.id):db.collection(col(kind)).doc();
     await ref.set(d);closeM($("#mEdit"));
   }catch(err){m.className="msg err";m.textContent=err?.message==="size"?"Fichier trop lourd (20 Mo maximum).":err?.message==="size40"?"Fichier trop lourd (40 Mo maximum). Compresse la vidéo puis réessaie.":err?.status===401||err?.status===403?"Clé GitHub refusée ou expirée. Quitte le mode admin et reconnecte-toi avec une nouvelle clé.":err?.status===409||err?.status===422?"Conflit de publication, réessaie dans quelques secondes.":err?.status?"Erreur GitHub ("+err.status+"), réessaie.":err?.message==="upload"?"L'envoi de fichiers n'est pas disponible dans cette vue.":err?.code==="invalid_argument"?"Seul le propriétaire du site peut enregistrer des modifications.":"Échec de l'enregistrement, réessayez."}
